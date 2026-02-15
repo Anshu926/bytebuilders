@@ -1,0 +1,89 @@
+# BrainScanApp (ChronoScan AI) - Project Overview
+
+## 1. Introduction
+BrainScanApp is a comprehensive Medical AI platform designed to assist in the detection, analysis, and tracking of brain tumors using MRI scans. It leverages a multi-modal AI approach, combining deep learning for image classification with advanced Large Language Models (LLMs) for clinical insights and interactive chat support.
+
+## 2. Technology Stack
+
+### Frontend
+- **Framework**: React (Vite)
+- **Styling**: Vanilla CSS with Modern Variables (Glassmorphism, Gradients, Animations)
+- **State Management**: React Hooks (useState, useEffect, useContext)
+- **Routing**: React Router DOM (Protected Routes)
+- **HTTP Client**: Axios
+- **UI Components**: React Icons (Fa), React Hot Toast (Notifications), React Markdown (Chat Rendering)
+
+### Backend
+- **Framework**: Node.js / Express
+- **Database**: MySQL (using `mysql2` driver)
+- **Authentication**: JWT (JSON Web Tokens) + Bcrypt (Password Hashing)
+- **File Handling**: Multer (Scan Uploads)
+- **AI Integration**:
+    - `@google/generative-ai` (Gemini Chatbot)
+    - `@langchain/ollama` (RAG Suggestions)
+
+### AI Services
+1.  **Core Analysis Service (Python)**
+    - **Framework**: Flask
+    - **Model**: Custom Autoencoder / CNN (TensorFlow/Keras)
+    - **Function**: Analyzes uploaded MRI images to classify tumors (Glioma, Meningioma, Pituitary, Normal).
+  
+2.  **Conversational AI (Node.js)**
+    - **Model**: Google Gemini 2.0 Flash / Pro
+    - **Function**: Context-aware chatbot for patient history analysis and Q&A.
+  
+3.  **Clinical RAG System (Node.js)**
+    - **Model**: Ollama (Gemma 3:1b) + Nomic Embeddings
+    - **Function**: Retrieval-Augmented Generation to provide clinical suggestions based on patient history.
+
+## 3. Key Features
+
+### 🔐 Authentication & Security
+- Secure Login/Registration for medical staff.
+- JWT-based session management.
+- Protected routes for sensitive patient data.
+
+### 📊 Dashboard
+- Real-time statistics: Total Patients, Scan Counts by Tumor Type.
+- Recent activity overview.
+- Quick navigation to core modules.
+
+### 🏥 Patient Management
+- **Directory**: View all registered patients with search filtering.
+- **Registration**: Add new patient profiles (Name, Age).
+- **Profile View**: Detailed history of all MRI scans and diagnoses.
+- **Delete Functionality**: Securely remove patient records and associated scan data.
+
+### 🧠 AI Scan Analysis
+- **Upload Interface**: Drag-and-drop or click-to-upload MRI scans.
+- **Instant Result**: Real-time classification (e.g., "Meningioma Tumor") with Confidence Score (e.g., "98.5%").
+- **Visual Feedback**: Color-coded results (Green for Normal, Red for Tumor).
+- **AI Consultant**: Automatic clinical suggestion generated via RAG based on the scan result and patient history.
+
+### 🤖 Intelligent Chat Assistant (ChronoScan)
+- **Floating Widget**: Accessible from any page without disrupting workflow.
+- **Context-Aware**: The AI knows the entire patient database and scan history.
+- **Chronological Analysis**: Can compare scans over time to detect progression or regression of tumors.
+- **Friendly UI**: Features markdown support (tables, lists), suggestion chips, and a modern chat interface.
+
+## 4. Architecture Overview
+
+1.  **Client (React)** sends a scan image to **Backend (Express)**.
+2.  **Backend** forwards the image to **AI Service (Flask)** on port 5001.
+3.  **AI Service** processes the image and returns a Prediction + Confidence.
+4.  **Backend** saves the result to **MySQL** and returns it to the Client.
+5.  **Simultaneously**, Backend triggers **Ollama (RAG)** to generate a clinical suggestion.
+6.  **Chatbot** requests fetch patient data from MySQL and send a prompt to **Gemini API**.
+
+## 5. Folder Structure
+- `/frontend`: React application source code.
+- `/backend`: Node.js Express server, controllers, and routes.
+- `/ai_service`: Python Flask application for image classification model.
+- `/uploads`: Storage for uploaded MRI images.
+
+## 6. How to Run
+1.  **Database**: Ensure MySQL is running and `brain_tumor_db` is imported.
+2.  **Backend**: `cd backend` -> `npm run dev` (Runs on Port 5000)
+3.  **Frontend**: `cd frontend` -> `npm run dev` (Runs on Port 5173)
+4.  **AI Service**: `cd ai_service` -> `python app.py` (Runs on Port 5001)
+5.  **Ollama**: Ensure Ollama is running with `gemma3:1b` and `nomic-embed-text` models pulled.
